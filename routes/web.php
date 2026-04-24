@@ -19,6 +19,7 @@ use App\Http\Controllers\OrderAdminController;
 
 Route::get("/", function (Request $request) {
     $search = $request->input("search");
+    $category = $request->input("category");
     $query = \App\Models\Product::query();
 
     if ($search) {
@@ -26,8 +27,12 @@ Route::get("/", function (Request $request) {
               ->orWhere("description", "like", "%{$search}%");
     }
 
+    if ($category) {
+        $query->where('category', 'like', "%{$category}%");
+    }
+
     $products = $query->with('images')->latest()->paginate(8);
-    return view("welcome-simple", compact("products", "search"));
+    return view("welcome-simple", compact("products", "search", "category"));
 });
 
 // Custom auth routes with better control
@@ -66,6 +71,9 @@ Route::post("password/confirm", [ConfirmPasswordController::class, "confirm"]);
 // Rutas públicas de productos
 Route::get('products', [ProductController::class, 'index'])->name('products.index');
 Route::get('products/{product}', [ProductController::class, 'show'])->name('products.show')->where('product', '[0-9]+');
+Route::get('nosotros', function () {
+    return view('nosotros');
+})->name('nosotros');
 
 Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get("/home", [HomeController::class, "index"])->name("home");

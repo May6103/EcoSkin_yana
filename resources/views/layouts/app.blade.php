@@ -275,6 +275,9 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark fw-medium small hover-green" href="#">Promociones</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-medium small hover-green" href="{{ route('nosotros') }}">Nosotros</a>
+                    </li>
                 </ul>
             </div>
         </nav>
