@@ -24,7 +24,7 @@
 
     .auth-sidebar {
         flex: 1;
-        background-image: url('https://images.unsplash.com/photo-1570172619380-2aa061fa5230?auto=format&fit=crop&q=80&w=2070');
+        background-image: url('/images/promo_image.png');
         background-size: cover;
         background-position: center;
         position: relative;
@@ -63,24 +63,31 @@
     }
 
     .form-control {
-        border-radius: 12px;
-        padding: 10px 18px;
-        border: 1px solid #e1e4e1;
-        background-color: #fcfdfc;
-        transition: all 0.3s ease;
+        border-radius: 50rem;
+        padding: 12px 24px;
+        border: none;
+        background-color: #f3f5f2;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: 'Outfit', sans-serif;
     }
 
     .form-control:focus {
-        border-color: #58624A;
-        box-shadow: 0 0 0 4px rgba(88, 98, 74, 0.1);
-        background-color: #fff;
+        background-color: #ffffff;
+        box-shadow: 0 10px 25px rgba(88, 98, 74, 0.08), 0 0 0 4px rgba(88, 98, 74, 0.05);
+        transform: translateY(-1px);
+        outline: none;
     }
 
     .form-label {
-        font-weight: 600;
-        color: #4a533e;
-        margin-bottom: 6px;
-        font-size: 0.9rem;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        color: #58624A;
+        margin-bottom: 8px;
+        margin-left: 12px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
     }
 
     .btn-auth {
@@ -137,8 +144,15 @@
         <!-- Sidebar Image -->
         <div class="auth-sidebar d-none d-lg-block">
             <div class="auth-sidebar-overlay">
-                <h3 class="fw-bold mb-2">Únete a nuestra comunidad.</h3>
-                <p class="mb-0 opacity-75">Descubre una forma más natural de cuidar tu piel y el planeta.</p>
+                <div class="badge bg-white text-dark mb-3 px-3 py-2 rounded-pill fw-bold" style="font-size: 0.8rem;">OFERTA DE BIENVENIDA</div>
+                <h2 class="fw-bold mb-3" style="font-family: 'Outfit', sans-serif !important; font-size: 2.8rem; letter-spacing: -1px; line-height: 1.1; font-weight: 700 !important;">¡Tu piel merece lo mejor!</h2>
+                <p class="mb-4 opacity-100 fs-5">Regístrate hoy y obtén un <strong>15% de descuento</strong> en tu primera compra de nuestra línea <i>Jasmine Absolute</i>.</p>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="rounded-circle bg-white p-1" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-shield-check text-success"></i>
+                    </div>
+                    <span class="small fw-bold">100% Orgánico & Cruelty Free</span>
+                </div>
             </div>
         </div>
 
@@ -155,38 +169,52 @@
                 @csrf
 
                 <div class="mb-3">
-                    <label for="name" class="form-label">{{ __('Nombre Completo') }}</label>
-                    <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus placeholder="Tu nombre">
-                    @error('name')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
+                    <!-- Name -->
+                    <div class="mb-4">
+                        <label for="name" class="form-label">Nombre Completo</label>
+                        <input id="name" type="text" class="form-control form-control-lg @error('name') is-invalid @enderror" 
+                               name="name" value="{{ old('name') }}" required autofocus placeholder="Tu nombre">
+                        @error('name')
+                            <span class="invalid-feedback ps-3" role="alert"><strong>{{ $message }}</strong></span>
+                        @enderror
+                    </div>
 
-                <div class="mb-3">
-                    <label for="email" class="form-label">{{ __('Correo Electrónico') }}</label>
-                    <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="ejemplo@correo.com">
-                    @error('email')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
+                    <!-- Email -->
+                    <div class="mb-4">
+                        <label for="email" class="form-label">Correo Electrónico</label>
+                        <input id="email" type="email" class="form-control form-control-lg @error('email') is-invalid @enderror" 
+                               name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="ejemplo@correo.com">
+                        @error('email')
+                            <span class="invalid-feedback ps-3" role="alert"><strong>{{ $message }}</strong></span>
+                        @enderror
+                    </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">{{ __('Contraseña') }}</label>
-                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" placeholder="Mínimo 8 caracteres">
-                    @error('password')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
+                    <!-- Address -->
+                    <div class="mb-4">
+                        <label for="address" class="form-label">Dirección de Ubicación</label>
+                        <input id="address" type="text" class="form-control form-control-lg @error('address') is-invalid @enderror" 
+                               name="address" value="{{ old('address') }}" required placeholder="Calle, Número, Ciudad...">
+                        @error('address')
+                            <span class="invalid-feedback ps-3" role="alert"><strong>{{ $message }}</strong></span>
+                        @enderror
+                    </div>
 
-                <div class="mb-4">
-                    <label for="password-confirm" class="form-label">{{ __('Confirmar Contraseña') }}</label>
-                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password" placeholder="Repite tu contraseña">
+                    <!-- Password -->
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input id="password" type="password" class="form-control form-control-lg @error('password') is-invalid @enderror" 
+                               name="password" required placeholder="Mínimo 8 caracteres">
+                        @error('password')
+                            <span class="invalid-feedback ps-3" role="alert"><strong>{{ $message }}</strong></span>
+                        @enderror
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-4">
+                        <label for="password-confirm" class="form-label">Confirmar Contraseña</label>
+                        <input id="password-confirm" type="password" class="form-control form-control-lg" 
+                               name="password_confirmation" required placeholder="Repite tu contraseña">
+                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-auth">

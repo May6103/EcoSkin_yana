@@ -5,7 +5,7 @@
     <div class="mb-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-0">¡Hola, {{ Auth::user()->name }}!</h2>
+                <h2 class="mb-0 text-brand-green" style="font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: -0.5px;">¡Hola, {{ Auth::user()->name }}!</h2>
                 <p class="text-muted small">Echa un vistazo a lo que tenemos para ti hoy.</p>
             </div>
             @if(isset($search) && $search != '')
