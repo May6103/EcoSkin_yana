@@ -37,52 +37,53 @@
 </div>
 
 <div class="container">
-    <!-- Categories Circle UI (Optional style) -->
     <!-- Enhanced Categories Circle UI -->
     <div class="row mb-5 text-center g-4 animate-fade-in" style="animation-delay: 0.4s;">
-        <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
-                <i class="bi bi-droplet-fill fs-2 text-brand-green"></i>
+        @php
+            $categories = [
+                ['label' => 'Bálsamos',     'key' => 'Bálsamos labiales',       'icon' => 'bi-droplet-fill'],
+                ['label' => 'Cremas',        'key' => 'Cremas naturales',         'icon' => 'bi-magic'],
+                ['label' => 'Jabones',       'key' => 'Jabones artesanales',      'icon' => 'bi-water'],
+                ['label' => 'Mascarillas',   'key' => 'Mascarillas en polvo',     'icon' => 'bi-eyedropper'],
+                ['label' => 'Accesorios',    'key' => 'Accesorios y empaques eco','icon' => 'bi-gem'],
+                ['label' => 'Todos',         'key' => '',                          'icon' => 'bi-tag-fill'],
+            ];
+            $activeCategory = $category ?? null;
+        @endphp
+        @foreach($categories as $cat)
+            @php
+                $isActive = $cat['key'] === '' ? !$activeCategory : ($activeCategory === $cat['key']);
+                $href = $cat['key'] === '' ? url('/') . '#productos' : url('/') . '?category=' . urlencode($cat['key']) . '#productos';
+            @endphp
+            <div class="col-6 col-md-2">
+                <a href="{{ $href }}"
+                   class="text-decoration-none d-block cat-circle-link">
+                    <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center {{ $isActive ? 'cat-active' : '' }}"
+                         style="width: 100px; height: 100px; background: {{ $isActive ? 'rgba(88,98,74,0.15)' : 'rgba(255,255,255,0.6)' }} !important; backdrop-filter: blur(5px); border: {{ $isActive ? '2px solid #58624A' : '1px solid rgba(255,255,255,0.5)' }}; transition: all 0.3s ease;">
+                        <i class="bi {{ $cat['icon'] }} fs-2 text-brand-green"></i>
+                    </div>
+                    <span class="fw-bold text-uppercase tracking-widest {{ $isActive ? 'text-brand-green' : 'text-muted' }}" style="font-size: 0.6rem;">{{ $cat['label'] }}</span>
+                </a>
             </div>
-            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Bálsamo</span>
-        </div>
-        <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
-                <i class="bi bi-magic fs-2 text-brand-green"></i>
-            </div>
-            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Cremas</span>
-        </div>
-        <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
-                <i class="bi bi-water fs-2 text-brand-green"></i>
-            </div>
-            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Jabones</span>
-        </div>
-        <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
-                <i class="bi bi-eyedropper fs-2 text-brand-green"></i>
-            </div>
-            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Serum</span>
-        </div>
-        <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
-                <i class="bi bi-gem fs-2 text-brand-green"></i>
-            </div>
-            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Accesorios</span>
-        </div>
-        <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
-                <i class="bi bi-tag-fill fs-2 text-brand-green"></i>
-            </div>
-            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Ofertas</span>
-        </div>
+        @endforeach
     </div>
 
-    <div id="productos" class="mt-5">
+    @if($activeCategory)
+    <div class="d-flex align-items-center gap-2 mb-4">
+        <span class="badge rounded-pill bg-brand-green text-white px-3 py-2">
+            <i class="bi bi-funnel-fill me-1"></i> Filtando: {{ $activeCategory }}
+        </span>
+        <a href="{{ url('/') }}#productos" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            <i class="bi bi-x"></i> Quitar filtro
+        </a>
+    </div>
+    @endif
+
+    <div id="productos" class="mt-3">
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
-                <h3 class="fw-bold mb-0">Nuestros Productos</h3>
-                <p class="text-muted small mb-0">Selección recomendada para ti</p>
+                <h3 class="fw-bold mb-0">{{ $activeCategory ? 'Categoría: ' . $activeCategory : 'Nuestros Productos' }}</h3>
+                <p class="text-muted small mb-0">{{ $activeCategory ? 'Mostrando productos de esta categoría' : 'Selección recomendada para ti' }}</p>
             </div>
             <a href="{{ route('products.index') }}" class="text-brand-green fw-bold text-decoration-none small">Ver todos los productos <i class="bi bi-arrow-right"></i></a>
         </div>
