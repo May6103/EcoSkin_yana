@@ -7,50 +7,89 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
-    <!-- Bootstrap CSS v5.2.1 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 
+    <!-- Bootstrap CSS v5.3.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.bootstrap5.css">
 
-    <!-- Slot para CSS personalizado -->
-    {{-- {{ $css ?? '' }} --}}
     @yield('css')
 
     <style>
         :root {
             --brand-green: #58624A;
+            --brand-green-light: #7C8B6A;
             --brand-tan: #BA9B72;
-            --bs-primary: #58624A;
-            --bs-primary-rgb: 88, 98, 74;
-            --light-bg: #f8faf8;
+            --light-bg: #f9fbfa;
+            --glass-bg: rgba(255, 255, 255, 0.85);
         }
-        body { background-color: #fff; }
-        .navbar-brand div { transition: transform 0.3s ease; }
-        .btn-brand-green { background-color: #58624A; color: white; border: none; transition: all 0.3s ease; }
-        .btn-brand-green:hover { background-color: #4a533e; color: white; transform: scale(1.05); }
-        .text-primary { color: var(--brand-green) !important; }
-        .search-group { background: #f1f3f1; border-color: #e1e4e1 !important; transition: all 0.3s ease; }
-        .search-group:focus-within { background: #fff; box-shadow: 0 0 0 3px rgba(88, 98, 74, 0.1); border-color: #58624A !important; }
+        body { 
+            background-color: var(--light-bg); 
+            font-family: 'Outfit', sans-serif;
+            color: #333;
+        }
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Glassmorphism Header */
+        header.sticky-top { 
+            top: 0; 
+            z-index: 1020; 
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.3) !important;
+        }
+
+        .search-group { 
+            background: rgba(241, 243, 241, 0.6); 
+            border: 1px solid rgba(0,0,0,0.05) !important; 
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+        }
+        .search-group:focus-within { 
+            background: #fff; 
+            box-shadow: 0 10px 30px rgba(88, 98, 74, 0.1); 
+            border-color: var(--brand-green) !important; 
+            transform: translateY(-1px);
+        }
         .focus-none:focus { box-shadow: none; background: transparent; }
         
-        .page-item.active .page-link {
-            background-color: var(--brand-green) !important;
-            border-color: var(--brand-green) !important;
-        }
-        .page-link { color: var(--brand-green); }
-        .form-control:focus {
-            border-color: var(--brand-green);
-            box-shadow: 0 0 0 0.25rem rgba(88, 98, 74, 0.25);
-        }
+        .nav-link { transition: all 0.2s ease; position: relative; }
+        .nav-link:hover { color: var(--brand-green) !important; }
+        
+        .btn-brand-green { background-color: var(--brand-green); color: white; border: none; transition: all 0.3s ease; }
+        .btn-brand-green:hover { background-color: #4a533e; color: white; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(88, 98, 74, 0.3); }
+        
+        .footer-main { background-color: #2D3325; color: #fff; padding: 100px 0 60px; }
+        .footer-main h5 { font-family: 'Outfit', sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1.5rem; }
+        .footer-main a { color: rgba(255,255,255,0.6); text-decoration: none; transition: all 0.3s ease; }
+        .footer-main a:hover { color: #fff; transform: translateX(5px); }
+        
+        .text-brand-green { color: #58624A !important; }
+        .bg-brand-green { background-color: #58624A !important; }
+        .x-small { font-size: 0.65rem; letter-spacing: 1.5px; }
+
+        .app-badge { height: 35px; transition: transform 0.3s ease; }
+        .app-badge:hover { transform: translateY(-3px); }
     </style>
 </head>
 
 <body>
     <div id="app">
+        <!-- Top Bar -->
+        <div class="top-bar text-white py-1 text-center" style="background-color: #58624A; font-size: 0.85rem;">
+            <div class="container d-flex justify-content-between">
+                <div><i class="bi bi-clock me-1"></i> Envío gratis en tu primer pedido</div>
+                <div class="d-none d-md-block">¿Necesitas ayuda? <i class="bi bi-whatsapp ms-1"></i></div>
+            </div>
+        </div>
+
         <!-- Main Header -->
         <header class="bg-white shadow-sm py-3 border-bottom sticky-top">
             <div class="container mt-2">
@@ -127,82 +166,122 @@
                 </div>
             </div>
         </header>
-        {{ $slot }}
-    </main>
-    <!-- Main Footer -->
-    <footer class="bg-success text-white py-5 mt-5" style="background-color: #58624A !important;">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-6 col-md-3">
-                    <h5 class="fw-bold mb-4">Ayuda</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none"><i class="bi bi-chat-dots me-2"></i>Preguntas frecuentes</a></li>
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none"><i class="bi bi-envelope me-2"></i>Formulario de contacto</a></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-3">
-                    <h5 class="fw-bold mb-4">Sobre Nosotros</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Quiénes somos</a></li>
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Compromiso sostenible</a></li>
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Programa de fidelidad</a></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-2">
-                    <h5 class="fw-bold mb-4">Marcas</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Todas las marcas</a></li>
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Procare Health</a></li>
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Solgar</a></li>
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">SVR</a></li>
-                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Sesderma</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5 class="fw-bold mb-4">Descarga nuestra APP</h5>
-                    <div class="d-flex gap-2 mb-4">
-                        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" style="height: 35px;"></a>
-                        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" style="height: 35px;"></a>
-                    </div>
-                    <div class="social-icons d-flex gap-3">
-                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
-                        <a href="#" class="text-white fs-4"><i class="bi bi-tiktok"></i></a>
+
+        <main class="py-5">
+            {{ $slot }}
+        </main>
+
+        <!-- Newsletter Section (Premium Redesign) -->
+        <section class="newsletter-section py-5" style="background-color: #f1f3f1;">
+            <div class="container py-4 text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <span class="badge bg-brand-green text-white px-3 py-2 rounded-pill mb-3 fw-bold x-small text-uppercase tracking-widest">Nuestra Comunidad</span>
+                        <h2 class="display-5 fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Únete a la Esencia EcoSkin</h2>
+                        <p class="text-muted mb-5 mx-auto" style="max-width: 600px;">
+                            Suscríbete para recibir consejos exclusivos de cuidado consciente, acceso anticipado a nuevas colecciones y <strong>50 puntos de bienvenida</strong>.
+                        </p>
+                        <form class="newsletter-form d-flex flex-column flex-md-row gap-3 justify-content-center">
+                            <input type="email" class="form-control form-control-lg rounded-pill border-0 px-4 shadow-sm" 
+                                   placeholder="Tu correo electrónico..." required style="min-width: 350px;">
+                            <button type="submit" class="btn btn-brand-green btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                                Suscribirme <i class="bi bi-send ms-2"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
-            <hr class="my-4 bg-white opacity-25">
-            <div class="row align-items-center">
-                <div class="col-md-12 text-center">
-                    <div class="payment-icons d-flex justify-content-center align-items-center gap-3">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" style="height: 25px; filter: brightness(0) invert(1);">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" style="height: 20px; filter: brightness(0) invert(1);">
-                        <span class="small ms-3">© {{ date('Y') }} EcoSkin Cosmetics. Todos los derechos reservados.</span>
+        </section>
+
+        <!-- Main Footer (Premium Redesign) -->
+        <footer class="footer-main" style="background-color: #2d3325; color: #e9ecef; padding: 100px 0 60px;">
+            <div class="container">
+                <div class="row g-5">
+                    <!-- Brand Column -->
+                    <div class="col-lg-4">
+                        <a class="navbar-brand d-block mb-4 text-decoration-none" href="{{ url('/') }}">
+                            <span class="fw-bold fs-3 text-white" style="letter-spacing: 1px; font-family: 'Outfit', sans-serif;">EcoSkin <small class="fw-normal opacity-75" style="font-size: 0.6em;">Cosmetics</small></span>
+                        </a>
+                        <p class="opacity-75 mb-4" style="line-height: 1.8; max-width: 320px;">
+                            Dedicados a la belleza consciente y el bienestar natural. Utilizamos ingredientes puros para cuidar de ti y del planeta.
+                        </p>
+                        <div class="social-icons d-flex gap-3">
+                            <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="bi bi-tiktok"></i></a>
+                            <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Help Links -->
+                    <div class="col-6 col-lg-2">
+                        <h5 class="text-white fw-bold mb-4">AYUDA</h5>
+                        <ul class="list-unstyled opacity-75 small">
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Preguntas frecuentes</a></li>
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Envíos y devoluciones</a></li>
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Formulario de contacto</a></li>
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Política de privacidad</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Explore Links -->
+                    <div class="col-6 col-lg-2">
+                        <h5 class="text-white fw-bold mb-4">EXPLORAR</h5>
+                        <ul class="list-unstyled opacity-75 small">
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Cuidado Facial</a></li>
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Cuidado Corporal</a></li>
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Sostenibilidad</a></li>
+                            <li class="mb-3"><a href="#" class="text-white text-decoration-none">Puntos EcoSkin</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- App Download -->
+                    <div class="col-lg-4">
+                        <h5 class="text-white fw-bold mb-4">NUESTRA APP</h5>
+                        <p class="opacity-75 small mb-4">Lleva el cuidado natural en tu bolsillo. Disponible en todas las tiendas.</p>
+                        <div class="d-flex flex-wrap gap-3 mb-5">
+                            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" class="app-badge"></a>
+                            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" class="app-badge"></a>
+                        </div>
+                        <div class="trust-icons d-flex align-items-center gap-4 opacity-50">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/B_Corp_Logo.png" alt="B Corp" style="height: 35px; filter: brightness(0) invert(1);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Trusted_Shops_logo.svg" alt="Trusted Shops" style="height: 25px; filter: brightness(0) invert(1);">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-top border-white border-opacity-10 mt-5 pt-4 text-center text-md-start">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <span class="small opacity-50">© {{ date('Y') }} EcoSkin Cosmetics. Belleza Responsable.</span>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <div class="payment-icons d-flex justify-content-center justify-content-md-end gap-3 opacity-50">
+                                <i class="bi bi-credit-card fs-4"></i>
+                                <i class="bi bi-paypal fs-4"></i>
+                                <i class="bi bi-wallet2 fs-4"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </footer>
+        </footer>
+    </div>
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 
     <!-- Bootstrap JavaScript Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous">
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
 
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.js"></script>
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.js"></script>
     
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <!-- Slot para JS personalizado -->
-    {{-- {{ $js ?? '' }} --}}
     @yield('js')
+</body>
+</html>
 </body>
 
 </html>

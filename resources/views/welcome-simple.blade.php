@@ -2,17 +2,33 @@
 
 @section('content')
 <div class="container-fluid p-0 mb-5 mt-n4">
-    <!-- Hero Banner -->
-    <div class="hero-banner position-relative overflow-hidden" style="height: 450px; background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('{{ asset('images/banner.png') }}'); background-size: cover; background-position: center;">
-        <div class="container h-100">
-            <div class="row h-100 align-items-center">
-                <div class="col-md-6 text-white">
-                    <span class="badge bg-white text-brand-green px-3 py-2 rounded-pill mb-3 fw-bold">NUEVA COLECCIÓN</span>
-                    <h1 class="display-3 fw-bold mb-3">Naturalmente <br>Saludable</h1>
-                    <p class="lead mb-4 shadow-sm text-shadow">Descubre nuestra selección premium de productos orgánicos y ecológicos para tu bienestar diario.</p>
-                    <div class="d-flex gap-3">
-                        <a href="#productos" class="btn btn-light btn-lg px-5 rounded-pill fw-bold text-brand-green">Ver Productos</a>
-                        <a href="{{ route('companies.index') }}" class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold">Ver Marcas</a>
+    <!-- Organic Glass Hero Section (Reference Style) -->
+    <div class="hero-section position-relative d-flex align-items-center" style="min-height: 700px; background: url('{{ asset('images/hero_organic.png') }}') center/cover no-repeat;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 col-xl-6">
+                    <!-- Glass Card Overlay -->
+                    <div class="glass-card animate-fade-in p-5 rounded-5 shadow-2xl" 
+                         style="background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.4);">
+                        
+                        <p class="text-uppercase tracking-widest fw-bold opacity-50 mb-3" style="font-size: 0.7rem;">NUEVA COLECCIÓN</p>
+                        
+                        <h1 class="display-2 fw-bold mb-4 text-dark" style="font-family: 'Outfit', sans-serif; letter-spacing: -1px; line-height: 1.1;">
+                            Naturalmente <br> Saludable
+                        </h1>
+                        
+                        <p class="lead mb-5 text-muted" style="max-width: 480px; font-weight: 400; line-height: 1.6;">
+                            Descubre nuestra selección premium de productos orgánicos y ecológicos seleccionados cuidadosamente para tu bienestar diario.
+                        </p>
+                        
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#productos" class="btn btn-brand-green btn-lg px-5 rounded-pill fw-bold py-3 shadow d-flex align-items-center">
+                                <i class="bi bi-bag-check me-2"></i> Ver Productos
+                            </a>
+                            <a href="{{ route('companies.index') }}" class="btn btn-outline-dark btn-lg px-5 rounded-pill fw-bold py-3" style="background: rgba(255,255,255,0.4); border-color: rgba(0,0,0,0.1);">
+                                Ver Marcas
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -22,42 +38,43 @@
 
 <div class="container">
     <!-- Categories Circle UI (Optional style) -->
-    <div class="row mb-5 text-center g-4">
+    <!-- Enhanced Categories Circle UI -->
+    <div class="row mb-5 text-center g-4 animate-fade-in" style="animation-delay: 0.4s;">
         <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle p-4 mb-2 mx-auto" style="width: 100px; height: 100px; background: #f8faf8;">
+            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
                 <i class="bi bi-droplet-fill fs-2 text-brand-green"></i>
             </div>
-            <span class="fw-bold small">Aceites</span>
+            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Bálsamo</span>
         </div>
         <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle p-4 mb-2 mx-auto" style="width: 100px; height: 100px; background: #f8faf8;">
-                <i class="bi bi-flower1 fs-2 text-brand-green"></i>
+            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
+                <i class="bi bi-magic fs-2 text-brand-green"></i>
             </div>
-            <span class="fw-bold small">Herbolaria</span>
+            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Cremas</span>
         </div>
         <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle p-4 mb-2 mx-auto" style="width: 100px; height: 100px; background: #f8faf8;">
-                <i class="bi bi-egg-fill fs-2 text-brand-green"></i>
+            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
+                <i class="bi bi-water fs-2 text-brand-green"></i>
             </div>
-            <span class="fw-bold small">Alimentos</span>
+            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Jabones</span>
         </div>
         <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle p-4 mb-2 mx-auto" style="width: 100px; height: 100px; background: #f8faf8;">
-                <i class="bi bi-stars fs-2 text-brand-green"></i>
+            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
+                <i class="bi bi-eyedropper fs-2 text-brand-green"></i>
             </div>
-            <span class="fw-bold small">Cosmética</span>
+            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Serum</span>
         </div>
         <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle p-4 mb-2 mx-auto" style="width: 100px; height: 100px; background: #f8faf8;">
-                <i class="bi bi-house-heart-fill fs-2 text-brand-green"></i>
+            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
+                <i class="bi bi-gem fs-2 text-brand-green"></i>
             </div>
-            <span class="fw-bold small">Hogar</span>
+            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Accesorios</span>
         </div>
         <div class="col-6 col-md-2">
-            <div class="cat-item shadow-sm rounded-circle p-4 mb-2 mx-auto" style="width: 100px; height: 100px; background: #f8faf8;">
-                <i class="bi bi-gift-fill fs-2 text-brand-green"></i>
+            <div class="cat-item shadow-sm rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: rgba(255,255,255,0.6) !important; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.5);">
+                <i class="bi bi-tag-fill fs-2 text-brand-green"></i>
             </div>
-            <span class="fw-bold small">Regalos</span>
+            <span class="fw-bold x-small text-uppercase tracking-widest text-brand-green" style="font-size: 0.6rem;">Ofertas</span>
         </div>
     </div>
 
@@ -104,15 +121,15 @@
                             </div>
                         </div>
 
-                        <div class="card-body p-4">
-                            <p class="text-uppercase text-muted x-small mb-1 fw-bold tracking-wider">YANA NATURAL</p>
-                            <h6 class="card-title fw-bold mb-2">{{ $product->name }}</h6>
-                            <div class="d-flex align-items-center mb-3 text-warning small">
-                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
-                                <span class="ms-1 text-muted">(4.5)</span>
+                        <div class="card-body p-4 text-center">
+                            <p class="text-uppercase text-muted x-small mb-2 fw-bold tracking-widest" style="color: var(--brand-tan) !important;">ECOSKIN PREMIUM</p>
+                            <h5 class="card-title fw-bold mb-2" style="font-family: 'Outfit', sans-serif; font-size: 1.1rem;">{{ $product->name }}</h5>
+                            <div class="d-flex align-items-center justify-content-center mb-3 text-warning small">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <span class="ms-2 text-muted small">(5.0)</span>
                             </div>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="h5 mb-0 fw-bold text-dark">${{ number_format($product->price, 2) }}</span>
+                            <div class="d-flex justify-content-center align-items-center">
+                                <span class="h5 mb-0 fw-bold text-brand-green">${{ number_format($product->price, 2) }}</span>
                             </div>
                         </div>
                         <div class="card-footer-buttons d-flex gap-2">
